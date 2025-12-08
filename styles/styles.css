@@ -1,7 +1,35 @@
+@font-face {
+    font-family: 'PT Sans';
+    src: url('../fonts/PT_Sans,Poppins/PT_Sans/PTSans-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'PT Sans';
+    src: url('../fonts/PT_Sans,Poppins/PT_Sans/PTSans-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'PT Sans';
+    src: url('../fonts/PT_Sans,Poppins/PT_Sans/PTSans-Italic.ttf') format('truetype');
+    font-weight: normal;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: 'PT Sans';
+    src: url('../fonts/PT_Sans,Poppins/PT_Sans/PTSans-BoldItalic.ttf') format('truetype');
+    font-weight: bold;
+    font-style: italic;
+}
+
 body {
     margin: 0;
     padding: 30px;
-    font-family: Arial, sans-serif;
+    font-family: 'PT Sans', Arial, sans-serif;
     background-color: #121212;
     color: white;
 }
@@ -100,6 +128,21 @@ body {
     flex-grow: 1;
 }
 
+.widget-footer {
+    background-color: black;
+    padding: 10px;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.widget-footer button {
+    margin: 0;
+}
+
 .widget-close {
     color: white;
     background: none;
@@ -152,7 +195,7 @@ h1 {
     flex-shrink: 0;
 }
 
-#ac, #cc, #os, #cpni, #notes {
+#ac, #cc, #os, #cpni, #notes, #cableview, #urgent-poster, #mail, #log {
     padding: 10px;
     border-style: solid;
     flex: 1;
@@ -164,7 +207,7 @@ h1 {
     background-color:rgba(69, 100, 254, 0.573);
 }
 
-#notes textarea {
+#notes textarea, #urgent-poster textarea {
     width: 100%;
     height: 100%;
     resize: none;
@@ -173,7 +216,17 @@ h1 {
     color: white;
     background-color:rgb(7, 7, 7);
 }
-#ac p, #cc p, #os p, #cpni p {
+
+#urgent-poster .input-group {
+    flex-shrink: 0;
+    margin-bottom: 10px;
+}
+
+#urgent-poster button {
+    flex-shrink: 0;
+    margin-top: 10px;
+}
+#ac p, #cc p, #os p, #cpni p, #cableview p, #mail p {
     margin: 5px 0;
     font-size: clamp(0.75em, 1.5vw, 1em);
     word-wrap: break-word;
@@ -197,7 +250,7 @@ select{
 }
 
 /* Responsive button container */
-#cc button, #os button {
+#cc button, #os button, #cableview button {
     display: inline-block;
     max-width: 100%;
 }
@@ -247,4 +300,31 @@ select{
 .grid-stack-item[gs-w="2"] button {
     font-size: 0.7em;
     padding: 3px 6px;
+}
+
+#log {
+    background-color: rgba(0, 0, 0, 0.8) !important;
+    color: white;
+}
+
+#log-entries {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-family: 'Courier New', monospace;
+    font-size: clamp(0.7em, 1.2vw, 0.85em);
+}
+
+.log-entry {
+    padding: 3px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.log-time {
+    color: white;
+    font-weight: bold;
+}
+
+.log-action {
+    color: white;
 }

@@ -3,6 +3,8 @@ let grid = null;
 
 function userSearch() {
   console.log("userSearch triggered");
+  const uid = document.getElementById('uid').value;
+  logAction('User Search', `UID: ${uid}`);
 }
 
 // Function to get widget HTML content based on widget type
@@ -36,8 +38,8 @@ function getWidgetContent(widgetType) {
           <p>Router Model: </p>
           <p>MAC: </p>
           <p>Public IP: </p>
-          <button type="button">Reboot</button>
-          <button type="button">Retrieve Data Logs</button>
+          <button type="button" onclick="logAction('Reboot', 'Calix Cloud')">Reboot</button>
+          <button type="button" onclick="logAction('Retrieve Data Logs', 'Calix Cloud')">Retrieve Data Logs</button>
         </div>
       `;
         case "os":
@@ -50,8 +52,8 @@ function getWidgetContent(widgetType) {
           <p>Current online status: </p>
           <p>Current MAC: </p>
           <p>Last login from history: </p>
-          <button type="button">More past sessions</button>
-          <button type="button">Refresh</button>
+          <button type="button" onclick="logAction('More past sessions', 'Online Status')">More past sessions</button>
+          <button type="button" onclick="logAction('Refresh', 'Online Status')">Refresh</button>
         </div>
       `;
         case "cpni":
@@ -76,7 +78,71 @@ function getWidgetContent(widgetType) {
         </div>
         <div id="notes">
           <textarea id="noteArea" placeholder="Enter your notes here..."></textarea>
-          <button type="button" onclick="copyToClipboard()">Copy to clipboard</button>
+          <button type="button" onclick="copyToClipboard(); logAction('Copy to clipboard', 'Notes')">Copy to clipboard</button>
+        </div>
+      `;
+
+      case "cableview":
+            return `
+        <div class="widget-header">
+          <h1>Cableview</h1>
+          <button class="widget-close" onclick="removeWidget(this)">×</button>
+        </div>
+        <div id="cableview">
+          <p>Model: </p>
+          <p>Uptime: </p>
+          <p>Mac Address: </p>
+          <p>IP Address: </p>
+          <button type="button" onclick="logAction('Reboot', 'Cableview')">Reboot</button>
+          <button type="button" onclick="logAction('Ping', 'Cableview')">Ping</button>
+        </div>
+      `;
+      
+      case "mail":
+            return `
+        <div class="widget-header">
+          <h1>Mail Info</h1>
+          <button class="widget-close" onclick="removeWidget(this)">×</button>
+        </div>
+        <div id="mail">
+          <p>Username: </p>
+          <p>Sending Limits: </p>
+          <p>Space Used: </p>
+          <p>Incoming Mail Server: </p>
+          <p>Outgoing Mail Server: </p>
+        </div>
+      `;
+      
+      case "log":
+            return `
+        <div class="widget-header">
+          <h1>Troubleshooting Log</h1>
+        </div>
+        <div id="log">
+          <div id="log-entries"></div>
+        </div>
+        <div class="widget-footer">
+          <button type="button" onclick="clearLog()">Clear</button>
+          <button type="button" onclick="copyLog()">Copy Log</button>
+        </div>
+      `;
+      
+      case "urgent poster":
+            return `
+        <div class="widget-header">
+          <h1>Urgent Poster</h1>
+          <button class="widget-close" onclick="removeWidget(this)">×</button>
+        </div>
+        <div id="urgent-poster">
+          <div class="input-group">
+            <label for="urgent-gateway">Choose a gateway:</label>
+            <select id="urgent-gateway" name="urgentGateway">
+              <option value="3rivers">3Rivers</option>
+              <option value="bright.net">bright.net</option>
+            </select>
+          </div>
+          <textarea id="urgentHtmlArea" placeholder="Enter HTML content here..."></textarea>
+          <button type="button" onclick="sendUrgentPost()">Send</button>
         </div>
       `;
 
@@ -129,6 +195,24 @@ window.loadDashboard = function(role) {
     // Set the dashboard title based on role
     const dashboardTitle = document.getElementById('dashboard-title');
     dashboardTitle.textContent = role === 'tech' ? 'Tech Dashboard' : 'CS Dashboard';
+    
+    // Add static log widget
+    if (grid) {
+        const logConfig = {
+            x: 0,
+            y: 0,
+            w: 3,
+            h: 4,
+            id: 'widget-log',
+            minW: 2,
+            minH: 3,
+            locked: false
+        };
+        
+        const logWidget = grid.addWidget(logConfig);
+        const content = logWidget.querySelector(".grid-stack-item-content");
+        content.innerHTML = getWidgetContent('log');
+    }
 }
 
 // Function to go back to role selection
@@ -177,4 +261,56 @@ window.copyToClipboard = function() {
 
     // Copy the text inside the text field
     navigator.clipboard.writeText(copyText.value);
+}
+
+window.sendUrgentPost = function() {
+    const gateway = document.getElementById("urgent-gateway").value;
+    const htmlContent = document.getElementById("urgentHtmlArea").value;
+    
+    console.log("Sending urgent post to gateway:", gateway);
+    console.log("HTML Content:", htmlContent);
+    
+    logAction("Send Urgent Post", `Gateway: ${gateway}`);
+    // Add your send logic here
+    // For now, just logging to console
+}
+
+// Function to log actions
+window.logAction = function(action, details = '') {
+    const logEntries = document.getElementById('log-entries');
+    if (!logEntries) return;
+    
+    const timestamp = new Date().toLocaleTimeString();
+    const logEntry = document.createElement('div');
+    logEntry.className = 'log-entry';
+    logEntry.innerHTML = `<span class="log-time">[${timestamp}]</span> <span class="log-action">${action}</span>${details ? `: ${details}` : ''}`;
+    
+    // Add to top of log
+    logEntries.insertBefore(logEntry, logEntries.firstChild);
+}
+
+// Function to copy entire log
+window.copyLog = function() {
+    const logEntries = document.getElementById('log-entries');
+    if (!logEntries) return;
+    
+    const entries = logEntries.querySelectorAll('.log-entry');
+    let logText = '';
+    
+    // Iterate in reverse to get chronological order (oldest to newest)
+    for (let i = entries.length - 1; i >= 0; i--) {
+        logText += entries[i].textContent + '\n';
+    }
+    
+    navigator.clipboard.writeText(logText).then(() => {
+        logAction('Copy Log', 'Troubleshooting Log copied to clipboard');
+    });
+}
+
+// Function to clear the log
+window.clearLog = function() {
+    const logEntries = document.getElementById('log-entries');
+    if (!logEntries) return;
+    
+    logEntries.innerHTML = '';
 }
