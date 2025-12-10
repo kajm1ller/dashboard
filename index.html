@@ -26,13 +26,13 @@
         <div id="leftnav">
           <div class="input-group">
             <label for="uid">User ID</label>
-            <input type="text" id="uid" name="uid"> 
+            <input type="text" id="uid" name="uid" value="6820200"> 
             <input type="submit" onclick="userSearch()" value="Search">
           </div>
           <div class="input-group">
             <label for="gateways">Choose a gateway</label>
             <select id="gateways" name="selectedGateway">
-                <option value="3riverscommunications">3 Rivers Communications</option>
+                <option value="3riverscommunications" selected>3 Rivers Communications</option>
                 <option value="4cldchapintelephone">4cld – Chapin Telephone</option>
                 <option value="accessmontana">Access Montana</option>
                 <option value="belmontcountygig">Belmont County Gig</option>
@@ -127,6 +127,7 @@
             <option value="mail">Mail Info</option>
             <option value="loginhistory">Login History</option>
             <option value="shiftprep">Shift Prep</option>
+            <option value="urgents">Urgents</option>
             <option value="urgent poster">Urgent Poster</option>
           </select>
           <button type="button" onclick="test()">Add</button>

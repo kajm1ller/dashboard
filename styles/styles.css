@@ -195,7 +195,7 @@ h1 {
     flex-shrink: 0;
 }
 
-#ac, #cc, #os, #cpni, #notes, #cableview, #urgent-poster, #mail, #log, #loginhistory, #shiftprep {
+#ac, #cc, #os, #cpni, #notes, #cableview, #urgent-poster, #mail, #log, #loginhistory, #shiftprep, #urgents {
     padding: 10px;
     border-style: solid;
     flex: 1;
@@ -380,4 +380,45 @@ select{
     font-style: italic;
     color: rgba(0, 0, 0, 0.6);
     margin: 20px 0;
+}
+
+/* Urgents Styles */
+#urgents-gateway {
+    font-weight: bold;
+    color: black;
+}
+
+#urgents-content {
+    margin-top: 10px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.urgents-placeholder {
+    text-align: center;
+    font-style: italic;
+    color: rgba(0, 0, 0, 0.6);
+    margin: 20px 0;
+}
+
+.urgent-message {
+    background-color: rgba(255, 255, 255, 0.3);
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.urgent-date {
+    color: black;
+    margin: 0 0 8px 0;
+    font-size: clamp(0.75em, 1.5vw, 0.95em);
+}
+
+.urgent-text {
+    color: black;
+    margin: 4px 0;
+    font-size: clamp(0.7em, 1.5vw, 0.9em);
+    line-height: 1.4;
 }

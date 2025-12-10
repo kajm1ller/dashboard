@@ -17,13 +17,13 @@ function getWidgetContent(widgetType) {
           <button class="widget-close" onclick="removeWidget(this)">×</button>
         </div>
         <div id="ac">
-          <p>Account Number: </p>
-          <p>Name: </p>
-          <p>Address: </p>
-          <p>Phone Number: </p>
+          <p>Account Number: 6820200</p>
+          <p>Name: SMITH AMBER</p>
+          <p>Address: 39232 BOOTLEGGER TRL, Brady, MT</p>
+          <p>Phone Number: 406-231-9538</p>
           <p>Email: </p>
-          <p>Service Type: </p>
-          <p>Account Status: </p>
+          <p>Service Type: Fiber</p>
+          <p>Account Status: Active</p>
         </div>
       `;
         case "cc":
@@ -33,11 +33,11 @@ function getWidgetContent(widgetType) {
           <button class="widget-close" onclick="removeWidget(this)">×</button>
         </div>
         <div id="cc">
-          <p>Online?: </p>
-          <p>Running Time: </p>
-          <p>Router Model: </p>
-          <p>MAC: </p>
-          <p>Public IP: </p>
+          <p>Online?: Yes</p>
+          <p>Running Time: 4d 11h 56m 49s</p>
+          <p>Router Model: RG-GS4227W</p>
+          <p>MAC: 14:21:03:00:01:fb</p>
+          <p>Public IP: 192.230.174.149</p>
           <button type="button" onclick="logAction('Reboot', 'Calix Cloud')">Reboot</button>
           <button type="button" onclick="logAction('Retrieve Data Logs', 'Calix Cloud')">Retrieve Data Logs</button>
         </div>
@@ -63,11 +63,11 @@ function getWidgetContent(widgetType) {
           <button class="widget-close" onclick="removeWidget(this)">×</button>
         </div>
         <div id="cpni">
-          <p>Opt-out? </p>
-          <p>Question 1: </p>
-          <p>Question 2: </p>
-          <p>Pin: </p>
-          <p>CBR: </p>
+          <p>Opt-out? No</p>
+          <p>Question 1: Where were you born? Bradley</p>
+          <p>Question 2: Favorite Sports Team: Packers</p>
+          <p>Pin: 1832</p>
+          <p>CBR: 406-231-9538</p>
         </div>
       `;
         case "notes":
@@ -151,6 +151,27 @@ function getWidgetContent(widgetType) {
         </div>
       `;
       
+      case "urgents":
+            return `
+        <div class="widget-header">
+          <h1>Urgents</h1>
+          <button class="widget-close" onclick="removeWidget(this)">×</button>
+        </div>
+        <div id="urgents">
+          <p><strong>Gateway:</strong> <span id="urgents-gateway"></span></p>
+          <div id="urgents-content">
+            <div class="urgent-message">
+              <p class="urgent-date"><strong>December 9, 2025 9:34 AM</strong></p>
+              <p class="urgent-text">Friday Trouble emergency escalations (when 3 Rivers is not closed for a holiday):</p>
+              <p class="urgent-text">Voice, Data, Circuits</p>
+              <p class="urgent-text">9:30am-1:30pm Call: 4064674028</p>
+              <p class="urgent-text">1:30pm-7:00pm Call: 4064674325</p>
+              <p class="urgent-text">After 7:00pm Call: 4064673748</p>
+            </div>
+          </div>
+        </div>
+      `;
+      
       case "log":
             return `
         <div class="widget-header">
@@ -222,6 +243,11 @@ window.test = function () {
     // Get the content div and set its HTML
     const content = el.querySelector(".grid-stack-item-content");
     content.innerHTML = getWidgetContent(selectedWidget);
+    
+    // If it's the urgents widget, populate the gateway name
+    if (selectedWidget === 'urgents') {
+        updateUrgentsGateway();
+    }
 };
 
 // Dashboard loading function
@@ -250,6 +276,67 @@ window.loadDashboard = function(role) {
         const logWidget = grid.addWidget(logConfig);
         const content = logWidget.querySelector(".grid-stack-item-content");
         content.innerHTML = getWidgetContent('log');
+        
+        // Add demo widgets
+        setTimeout(() => {
+            // Add Account Info widget
+            const acConfig = {
+                x: 3,
+                y: 0,
+                w: 3,
+                h: 3,
+                id: 'widget-ac-demo',
+                minW: 2,
+                minH: 3
+            };
+            const acWidget = grid.addWidget(acConfig);
+            acWidget.querySelector(".grid-stack-item-content").innerHTML = getWidgetContent('ac');
+            
+            // Add Calix Cloud widget
+            const ccConfig = {
+                x: 6,
+                y: 0,
+                w: 3,
+                h: 3,
+                id: 'widget-cc-demo',
+                minW: 2,
+                minH: 3
+            };
+            const ccWidget = grid.addWidget(ccConfig);
+            ccWidget.querySelector(".grid-stack-item-content").innerHTML = getWidgetContent('cc');
+            
+            // Add CPNI widget
+            const cpniConfig = {
+                x: 9,
+                y: 0,
+                w: 3,
+                h: 3,
+                id: 'widget-cpni-demo',
+                minW: 2,
+                minH: 3
+            };
+            const cpniWidget = grid.addWidget(cpniConfig);
+            cpniWidget.querySelector(".grid-stack-item-content").innerHTML = getWidgetContent('cpni');
+            
+            // Add Urgents widget
+            const urgentsConfig = {
+                x: 0,
+                y: 4,
+                w: 3,
+                h: 3,
+                id: 'widget-urgents-demo',
+                minW: 2,
+                minH: 3
+            };
+            const urgentsWidget = grid.addWidget(urgentsConfig);
+            urgentsWidget.querySelector(".grid-stack-item-content").innerHTML = getWidgetContent('urgents');
+            updateUrgentsGateway();
+            
+            // Add log entries
+            logAction('Account Info for SMITH AMBER loaded successfully');
+            logAction('CC for SMITH AMBER loaded successfully');
+            logAction('CPNI for SMITH AMBER loaded successfully');
+        }, 100);
     }
 }
 
@@ -279,6 +366,12 @@ document.addEventListener('DOMContentLoaded', () => {
       handles: "e, se, s, sw, w",
     },
   });
+  
+  // Add listener for gateway changes
+  const gatewaySelect = document.getElementById('gateways');
+  if (gatewaySelect) {
+    gatewaySelect.addEventListener('change', updateUrgentsGateway);
+  }
 });
 
 // No initial widgets - they will be added by user selection
@@ -351,4 +444,15 @@ window.clearLog = function() {
     if (!logEntries) return;
     
     logEntries.innerHTML = '';
+}
+
+// Function to update the gateway name in urgents widget
+window.updateUrgentsGateway = function() {
+    const gatewaySelect = document.getElementById('gateways');
+    const urgentsGatewaySpan = document.getElementById('urgents-gateway');
+    
+    if (gatewaySelect && urgentsGatewaySpan) {
+        const selectedOption = gatewaySelect.options[gatewaySelect.selectedIndex];
+        urgentsGatewaySpan.textContent = selectedOption.text;
+    }
 }
