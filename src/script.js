@@ -113,6 +113,44 @@ function getWidgetContent(widgetType) {
         </div>
       `;
       
+      case "loginhistory":
+            return `
+        <div class="widget-header">
+          <h1>Login History</h1>
+          <button class="widget-close" onclick="removeWidget(this)">×</button>
+        </div>
+        <div id="loginhistory">
+          <table class="login-table">
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Timestamp</th>
+                <th>Login Type</th>
+                <th>Disconnect Reason</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td colspan="4" class="no-data">No login history available</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+      
+      case "shiftprep":
+            return `
+        <div class="widget-header">
+          <h1>Shift Prep</h1>
+          <button class="widget-close" onclick="removeWidget(this)">×</button>
+        </div>
+        <div id="shiftprep">
+          <div id="shiftprep-content">
+            <p class="shiftprep-placeholder">No shift reminders at this time.</p>
+          </div>
+        </div>
+      `;
+      
       case "log":
             return `
         <div class="widget-header">
